@@ -1,0 +1,75 @@
+# Final Exam Score Calculator
+
+[Students] waste time calculating what they need on finals. The smallest version is a one-command tool that computes the exact score needed on a final exam.
+
+## Prerequisites
+
+- Node.js >= 18
+- npm
+
+## Running the project
+
+```bash
+# Install dependencies
+npm install
+
+# Calculate needed final exam score
+npm start -- --current 85 --currentWeight 70 --target 90 --finalWeight 30
+```
+
+### Example output
+
+```
+$ npm start -- --current 85 --currentWeight 70 --target 90 --finalWeight 30
+=================================
+Final Exam Score Calculator
+=================================
+Current grade: 85%
+Current weight: 70% of total grade
+Target final grade: 90%
+Final exam weight: 30% of total grade
+---------------------------------
+📝 You need 96.7% on the final exam to achieve a 90% overall grade.
+   (Current 85% with 70% weight + 30% final exam)
+=================================
+```
+
+### Impossible target example
+
+```
+$ npm start -- --current 85 --currentWeight 70 --target 100 --finalWeight 30
+=================================
+Final Exam Score Calculator
+=================================
+Current grade: 85%
+Current weight: 70% of total grade
+Target final grade: 100%
+Final exam weight: 30% of total grade
+---------------------------------
+⚠️  Impossible: You would need 113.3% on the final exam to achieve a 100% overall grade.
+This is not possible since the maximum score is 100%.
+Consider adjusting your target grade or improving current performance.
+=================================
+```
+
+### Already there example
+
+```
+$ npm start -- --current 92 --currentWeight 70 --target 90 --finalWeight 30
+=================================
+Final Exam Score Calculator
+=================================
+Current grade: 92%
+Current weight: 70% of total grade
+Target final grade: 90%
+Final exam weight: 30% of total grade
+---------------------------------
+You already have enough points! Your current (92% with 70% weight) gives you 64.4% toward a 90% target.
+=================================
+```
+
+## Settings
+
+- `MODEL_URL` - Optional. URL for the LLM model used for parsing. Default: `http://localhost:11434`
+- `API_KEY` - Optional. Not required for mock mode.
+- `.env.example` is provided with placeholder values; do not commit real keys.
