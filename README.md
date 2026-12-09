@@ -27,11 +27,28 @@ $$
 \text{Needed} = \frac{\text{Target} - (\text{Current} \times \frac{\text{CurrentWeight}}{100})}{\frac{\text{FinalWeight}}{100}}
 $$
 
-**Breakdown:**
+**Visual Breakdown (each step on a new line with arrow):**
 
-- **Current contribution** = Current × (CurrentWeight ÷ 100)
-- **Points needed** = Target − Current contribution  
-- **Needed on final** = Points needed ÷ (FinalWeight ÷ 100)
+```mermaid
+flowchart TB
+    C[Current Grade] -->|× CurrentWeight/100| Cc[Current Contribution]
+    T[Target Grade] -->|−| D[Points Needed]
+    D ÷ FW[FinalWeight/100] --> N[Needed on Final]
+    
+    style C fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+    style T fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+    style Cc fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+    style D fill:#fff9c4,stroke:#f9a825,stroke-width:2px
+    style N fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+```
+
+**Plain Steps (each arrow on a new line):**
+
+```text
+→ Current contribution = Current × (CurrentWeight ÷ 100)
+→ Points needed = Target − Current contribution
+→ Needed on final = Points needed ÷ (FinalWeight ÷ 100)
+```
 
 ### Example output
 
