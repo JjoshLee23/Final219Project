@@ -67,10 +67,10 @@ app.post('/api/calculate', (req, res) => {
 
 // Serve the HTML file for the main page
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public/index.html'));
+  res.sendFile(path.join(__dirname, '../public/index.html'));
 });
 
-// Fallback: serve index.html for any other routes under /calc or other paths
+// Fallback: serve index.html for any other routes
 app.use((req, res) => {
   res.sendFile(path.join(__dirname, 'public/index.html'));
 });
