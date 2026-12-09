@@ -19,6 +19,20 @@ npm install
 npm start -- --current 85 --currentWeight 70 --target 90 --finalWeight 30
 ```
 
+### 📊 Formula
+
+The calculator uses this formula:
+
+$$
+\text{Needed} = \frac{\text{Target} - (\text{Current} \times \frac{\text{CurrentWeight}}{100})}{\frac{\text{FinalWeight}}{100}}
+$$
+
+**Breakdown:**
+
+- **Current contribution** = Current × (CurrentWeight ÷ 100)
+- **Points needed** = Target − Current contribution  
+- **Needed on final** = Points needed ÷ (FinalWeight ÷ 100)
+
 ### Example output
 
 ```
