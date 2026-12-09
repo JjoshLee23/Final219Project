@@ -20,6 +20,7 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --border: #334155;
+      --accent: #ffbf47;
     }
 
     * {
@@ -35,7 +36,7 @@
     }
 
     .container {
-      max-width: 640px;
+      max-width: 720px;
       margin: 0 auto;
       padding: 2rem;
     }
@@ -62,15 +63,15 @@
     .main-content {
       background: var(--bg-light);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2.5rem;
+      border-radius: 20px;
+      padding: 3rem;
     }
 
     .section-title {
       color: var(--primary);
       font-size: 1.25rem;
       font-weight: 500;
-      margin-bottom: 1.5rem;
+      margin-bottom: 2rem;
       padding-bottom: 0.5rem;
       border-bottom: 2px solid var(--border);
     }
@@ -78,38 +79,37 @@
     .formula-box {
       background: linear-gradient(135deg, var(--card) 0%, var(--bg-light) 100%);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem;
-      margin: 1rem 0;
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
       font-family: 'SF Mono', 'Menlo', monospace;
-      font-size: 1.125rem;
+      font-size: 1.25rem;
       color: var(--primary);
-      position: relative;
     }
 
     .formula-box::before {
       content: '📐';
       position: absolute;
-      top: 8px;
-      left: 10px;
-      font-size: 1.2rem;
+      top: 16px;
+      left: 20px;
+      font-size: 1.5rem;
     }
 
     .formula-box form {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 0.75rem;
-      margin-top: 0.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
     }
 
     .formula-box input {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
       color: var(--text);
       font-family: 'SF Mono', 'Menlo', monospace;
-      font-size: 0.875rem;
+      font-size: 1rem;
     }
 
     .formula-box input:focus {
@@ -118,12 +118,12 @@
     }
 
     .form-group {
-      margin-bottom: 1.5rem;
+      margin-bottom: 2rem;
     }
 
     .form-group label {
       display: block;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.75rem;
       font-weight: 500;
       color: var(--muted);
     }
@@ -131,17 +131,17 @@
     .input-wrapper {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 1rem;
       align-items: center;
     }
 
     .input-wrapper input {
       flex: 1;
-      min-width: 150px;
-      padding: 0.75rem 1rem;
+      min-width: 180px;
+      padding: 0.875rem 1rem;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       color: var(--text);
       font-size: 1rem;
       transition: border-color 0.2s, box-shadow 0.2s;
@@ -150,7 +150,7 @@
     .input-wrapper input:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+      box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.15);
     }
 
     .input-wrapper input::placeholder {
@@ -158,21 +158,21 @@
     }
 
     .btn {
-      padding: 0.875rem 1.5rem;
+      padding: 1rem 2rem;
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 1rem;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.75rem;
     }
 
     .btn:focus-visible {
       outline: 2px solid var(--primary);
-      outline-offset: 2px;
+      outline-offset: 3px;
     }
 
     .btn-primary {
@@ -182,11 +182,12 @@
 
     .btn-primary:hover {
       background: var(--primary-hover);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
     }
 
     .btn-primary:active {
-      transform: translateY(0);
+      transform: translateY(1px);
     }
 
     .btn-secondary {
@@ -198,6 +199,7 @@
     .btn-secondary:hover {
       border-color: var(--primary);
       color: var(--primary);
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.15);
     }
 
     .btn-reset {
@@ -210,56 +212,71 @@
     }
 
     .results {
-      margin-top: 2rem;
-      padding: 1.5rem;
-      border-radius: 10px;
+      margin-top: 3rem;
+      padding: 2rem;
+      border-radius: 16px;
       display: none;
     }
 
     .results.active {
       display: block;
-      animation: fadeIn 0.3s ease;
+      animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .result-card {
-      padding: 1.25rem;
-      border-radius: 10px;
+      padding: 1.5rem;
+      border-radius: 12px;
       margin-bottom: 1rem;
+      transition: all 0.3s ease;
     }
 
     .result-card.success {
-      background: rgba(52, 168, 83, 0.1);
+      background: rgba(52, 168, 83, 0.15);
       border: 1px solid rgba(52, 168, 83, 0.3);
       color: var(--success);
     }
 
     .result-card.warning {
-      background: rgba(251, 188, 5, 0.1);
+      background: rgba(251, 188, 5, 0.15);
       border: 1px solid rgba(251, 188, 5, 0.3);
       color: var(--warning);
     }
 
     .result-card.error {
-      background: rgba(234, 67, 53, 0.1);
+      background: rgba(234, 67, 53, 0.15);
       border: 1px solid rgba(234, 67, 53, 0.3);
       color: var(--error);
     }
 
+    .result-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
     .footer {
-      margin-top: 3rem;
+      margin-top: 4rem;
       text-align: center;
       color: var(--muted);
       font-size: 0.875rem;
     }
 
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
     @media (max-width: 480px) {
       .container {
-        padding: 1rem;
+        padding: 1.5rem;
       }
 
       h1 {
@@ -267,12 +284,30 @@
       }
 
       .main-content {
-        padding: 1.5rem;
+        padding: 2rem;
+        border-radius: 16px;
       }
 
       .formula-box {
-        padding: 1rem;
-        margin: 0.5rem 0;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        font-size: 1rem;
+      }
+
+      .section-title {
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .input-wrapper input {
+        min-width: 140px;
+        padding: 0.75rem;
+        font-size: 0.95rem;
+      }
+
+      .btn {
+        padding: 0.875rem 1.5rem;
+        font-size: 0.95rem;
       }
     }
   </style>
@@ -285,12 +320,12 @@
     </header>
 
     <main class="main-content">
-      <h2 class="section-title">Enter Your Grades</h1>
+      <h2 class="section-title">Enter Your Grades</h2>
 
       <div class="formula-box">
         <strong>Formula:</strong> 
         <code>Needed = (Target - Current × CurrentWeight/100) ÷ (FinalWeight/100)</code>
-        <div style="margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted);">
+        <div style="margin-top: 1rem; font-size: 0.9rem; color: var(--muted);">
           Current contribution = Current × (CurrentWeight ÷ 100)<br>
           Points needed = Target − Current contribution<br>
           Needed on final = Points needed ÷ (FinalWeight ÷ 100)
@@ -326,16 +361,16 @@
           </div>
         </div>
 
-        <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem;">
+        <div style="display: flex; gap: 1.5rem; justify-content: flex-end; margin-top: 2.5rem;">
           <button type="submit" class="btn btn-primary" id="calcBtn">
             Calculate
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M5 12hM19 12"/>
             </svg>
           </button>
           <button type="reset" class="btn btn-secondary" id="resetBtn">
             Reset
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M3 12l2-2l2 2l2-2l2 2l2-2l2 2l2-2"/>
             </svg>
           </button>
@@ -345,7 +380,7 @@
 
     <div id="results" class="results" role="alert" aria-live="polite">
       <div id="resultSuccess" class="result-card success">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M22 11.08V12a10 10 0 1 1-5.94-9.1"/>
           <path d="M22 4L12 14.01l-3-3l-1-1l1 1l1 1l3-3l3 3"/>
         </path>
@@ -353,7 +388,7 @@
         </div>
 
         <div id="resultWarning" class="result-card warning" style="display: none;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10"/>
             <path d="M12 6v6l4 2"/>
           </path>
@@ -362,7 +397,7 @@
         </div>
 
         <div id="resultError" class="result-card error" style="display: none;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10"/>
             <path d="M12 6v6l4 2"/>
           </path>
@@ -371,6 +406,10 @@
         </div>
       </div>
     </main>
+
+    <footer class="footer">
+      <p>Formula: <strong>Needed = (Target - Current × CurrentWeight/100) ÷ (FinalWeight/100)</strong></p>
+    </footer>
   </div>
 
   <script>
