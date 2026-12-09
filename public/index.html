@@ -20,9 +20,7 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --border: #334155;
-      --step1: #ffbf47;
-      --step2: #42a5f5;
-      --step3: #e91e63;
+      --accent: #ffbf47;
     }
 
     * {
@@ -81,90 +79,87 @@
     .formula-box {
       background: linear-gradient(135deg, var(--card) 0%, var(--bg-light) 100%);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
+      border-radius: 20px;
+      padding: 2.5rem 2rem 1.5rem;
       margin-bottom: 2.5rem;
       font-family: 'SF Mono', 'Menlo', monospace;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: var(--primary);
       position: relative;
+      text-align: center;
     }
 
     .formula-box::before {
       content: '📐';
       position: absolute;
-      top: 20px;
-      left: 24px;
-      font-size: 1.8rem;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
     }
 
     .formula-box h3 {
       color: var(--primary);
-      margin-top: -0.5rem;
-      margin-bottom: 1.5rem;
+      margin: 0 0 1rem 0;
       font-size: 1.1rem;
-    }
-
-    .formula-header {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .formula-header::before {
-      content: '→';
-      color: var(--primary);
-      font-size: 1.5rem;
     }
 
     .formula-code {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1rem;
+      padding: 1rem 1.5rem;
       font-family: 'SF Mono', 'Menlo', monospace;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       color: var(--primary);
+      text-align: center;
       overflow-x: auto;
+      margin: 1rem 0;
+    }
+
+    .formula-code code {
+      color: var(--primary);
     }
 
     .formula-steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      margin-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2rem 0;
     }
 
     .step-box {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      min-width: 140px;
       text-align: center;
+      transition: all 0.3s ease;
     }
 
-    .step-box h4 {
-      color: var(--muted);
-      font-size: 0.8rem;
-      margin-bottom: 0.5rem;
+    .step-box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
     }
 
-    .step-box .step-number {
+    .step-number {
       background: var(--primary);
       color: white;
-      width: 32px;
-      height: 32px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 0.5rem;
       font-weight: bold;
+      font-size: 1.2rem;
     }
 
-    .step-box .step-label {
-      font-size: 0.85rem;
+    .step-label {
+      color: var(--muted);
+      font-size: 0.875rem;
     }
 
     .step1 { border-color: var(--step1); }
@@ -175,8 +170,9 @@
     .step3 .step-number { background: var(--step3); }
 
     .formula-description {
-      margin-top: 1rem;
-      font-size: 0.875rem;
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.9rem;
       color: var(--muted);
     }
 
@@ -362,7 +358,7 @@
       }
 
       .formula-box {
-        padding: 1.5rem;
+        padding: 1.5rem 1rem 1rem;
         margin-bottom: 1.5rem;
         font-size: 1rem;
       }
@@ -400,26 +396,14 @@
       <h2 class="section-title">Enter Your Grades</h2>
 
       <div class="formula-box">
-        <div class="formula-header">
-          <strong>Formula:</strong> 
-          <code>Needed = (Target - Current × CurrentWeight/100) ÷ (FinalWeight/100)</code>
-        </div>
-        <div class="formula-steps">
-          <div class="step-box step1">
-            <div class="step-number">1</div>
-            <div class="step-label">Current contribution<br>= Current × (CurrentWeight ÷ 100)</div>
+        <strong>Formula:</strong> 
+        <code>Needed = (Target - Current × CurrentWeight/100) ÷ (FinalWeight/100)</code>
+        <div style="margin-top: 1rem; font-size: 0.9rem; color: var(--muted);">
+          <div style="text-align: center;">
+            <span style="color: var(--step1);">→</span> Current contribution = Current × (CurrentWeight ÷ 100)
+            <span style="color: var(--step2);">→</span> Points needed = Target − Current contribution
+            <span style="color: var(--step3);">→</span> Needed on final = Points needed ÷ (FinalWeight ÷ 100)
           </div>
-          <div class="step-box step2">
-            <div class="step-number">2</div>
-            <div class="step-label">Points needed<br>= Target − Current contribution</div>
-          </div>
-          <div class="step-box step3">
-            <div class="step-number">3</div>
-            <div class="step-label">Needed on final<br>= Points needed ÷ (FinalWeight ÷ 100)</div>
-          </div>
-        </div>
-        <div class="formula-description">
-          <span>Step-by-step breakdown:</span> Each step builds on the previous to calculate your needed final exam score
         </div>
       </div>
 
@@ -452,7 +436,7 @@
           </div>
         </div>
 
-        <div style="display: flex; gap: 1.5rem; justify-content: flex-end; margin-top: 2.5rem;">
+        <div style="display: flex; gap: 1.5rem; justify-content: center; margin-top: 2.5rem;">
           <button type="submit" class="btn btn-primary" id="calcBtn">
             Calculate
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

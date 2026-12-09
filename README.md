@@ -27,7 +27,7 @@ $$
 \text{Needed} = \frac{\text{Target} - (\text{Current} \times \frac{\text{CurrentWeight}}{100})}{\frac{\text{FinalWeight}}{100}}
 $$
 
-**Breakdown: →**
+**Visual Flow:**
 
 ```mermaid
 flowchart TB
@@ -42,16 +42,16 @@ flowchart TB
     style N fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
 ```
 
-or, in plain steps:
+**Plain Steps:**
 
 1. 📋 **Current contribution** = Current × (CurrentWeight ÷ 100)  
-   *Your current grade's share of the total*
+   *Your current grade's share of the total grade*
 
 2. ➡️ **Points needed** = Target − Current contribution  
-   *How many percentage points you still need*
+   *How many percentage points you still need to reach your goal*
 
 3. ➡️ **Needed on final** = Points needed ÷ (FinalWeight ÷ 100)  
-   *What percentage you need on the final exam*
+   *What percentage you need on the final exam to get the points needed*
 
 ### Example output
 
