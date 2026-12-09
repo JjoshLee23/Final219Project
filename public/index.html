@@ -20,7 +20,6 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --border: #334155;
-      --accent: #ffbf47;
     }
 
     * {
@@ -79,105 +78,20 @@
     .formula-box {
       background: linear-gradient(135deg, var(--card) 0%, var(--bg-light) 100%);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 2.5rem 2rem 1.5rem;
+      border-radius: 12px;
+      padding: 2rem;
       margin-bottom: 2.5rem;
       font-family: 'SF Mono', 'Menlo', monospace;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       color: var(--primary);
-      position: relative;
-      text-align: center;
     }
 
     .formula-box::before {
       content: '📐';
       position: absolute;
-      top: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 2rem;
-    }
-
-    .formula-box h3 {
-      color: var(--primary);
-      margin: 0 0 1rem 0;
-      font-size: 1.1rem;
-    }
-
-    .formula-code {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.5rem;
-      font-family: 'SF Mono', 'Menlo', monospace;
-      font-size: 1.15rem;
-      color: var(--primary);
-      text-align: center;
-      overflow-x: auto;
-      margin: 1rem 0;
-    }
-
-    .formula-code code {
-      color: var(--primary);
-    }
-
-    .formula-steps {
-      display: flex;
-      justify-content: center;
-      gap: 2rem;
-      margin: 2rem 0;
-    }
-
-    .step-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem 1.5rem;
-      min-width: 140px;
-      text-align: center;
-      transition: all 0.3s ease;
-    }
-
-    .step-box:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-    }
-
-    .step-number {
-      background: var(--primary);
-      color: white;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 0.5rem;
-      font-weight: bold;
-      font-size: 1.2rem;
-    }
-
-    .step-label {
-      color: var(--muted);
-      font-size: 0.875rem;
-    }
-
-    .step1 { border-color: var(--step1); }
-    .step1 .step-number { background: var(--step1); }
-    .step2 { border-color: var(--step2); }
-    .step2 .step-number { background: var(--step2); }
-    .step3 { border-color: var(--step3); }
-    .step3 .step-number { background: var(--step3); }
-
-    .formula-description {
-      margin-top: 1.5rem;
-      text-align: center;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .formula-description span {
-      color: var(--primary);
+      top: 16px;
+      left: 20px;
+      font-size: 1.5rem;
     }
 
     .formula-box form {
@@ -358,7 +272,7 @@
       }
 
       .formula-box {
-        padding: 1.5rem 1rem 1rem;
+        padding: 1.5rem;
         margin-bottom: 1.5rem;
         font-size: 1rem;
       }
@@ -366,10 +280,6 @@
       .section-title {
         font-size: 1.1rem;
         margin-bottom: 1.5rem;
-      }
-
-      .formula-steps {
-        grid-template-columns: repeat(3, 1fr);
       }
 
       .input-wrapper input {
@@ -399,11 +309,9 @@
         <strong>Formula:</strong> 
         <code>Needed = (Target - Current × CurrentWeight/100) ÷ (FinalWeight/100)</code>
         <div style="margin-top: 1rem; font-size: 0.9rem; color: var(--muted);">
-          <div style="text-align: center;">
-            <span style="color: var(--step1);">→</span> Current contribution = Current × (CurrentWeight ÷ 100)
-            <span style="color: var(--step2);">→</span> Points needed = Target − Current contribution
-            <span style="color: var(--step3);">→</span> Needed on final = Points needed ÷ (FinalWeight ÷ 100)
-          </div>
+          Current contribution = Current × (CurrentWeight ÷ 100)<br>
+          Points needed = Target − Current contribution<br>
+          Needed on final = Points needed ÷ (FinalWeight ÷ 100)
         </div>
       </div>
 
@@ -436,7 +344,7 @@
           </div>
         </div>
 
-        <div style="display: flex; gap: 1.5rem; justify-content: center; margin-top: 2.5rem;">
+        <div style="display: flex; gap: 1.5rem; justify-content: flex-end; margin-top: 2.5rem;">
           <button type="submit" class="btn btn-primary" id="calcBtn">
             Calculate
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -451,35 +359,6 @@
           </button>
         </div>
       </form>
-    </main>
-  </div>
-
-  <div id="results" class="results" role="alert" aria-live="polite">
-    <div id="resultSuccess" class="result-card success">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M22 11.08V12a10 10 0 1 1-5.94-9.1"/>
-        <path d="M22 4L12 14.01l-3-3l-1-1l1 1l1 1l3-3l3 3"/>
-      </path>
-      <span id="resultTextSuccess"></span>
-      </div>
-
-      <div id="resultWarning" class="result-card warning" style="display: none;">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="10"/>
-          <path d="M12 6v6l4 2"/>
-        </path>
-        <span id="resultTextWarning"></span>
-        </div>
-
-        <div id="resultError" class="result-card error" style="display: none;">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M12 6v6l4 2"/>
-          </path>
-        </svg>
-        <span id="resultTextError"></span>
-        </div>
-      </div>
     </main>
   </div>
 
