@@ -9,6 +9,8 @@
 
 ## Running the project
 
+### CLI Mode (terminal)
+
 ```bash
 # Install dependencies
 npm install
@@ -66,6 +68,42 @@ Final exam weight: 30% of total grade
 ---------------------------------
 You already have enough points! Your current (92% with 70% weight) gives you 64.4% toward a 90% target.
 =================================
+```
+
+## Running the project (Web Mode)
+
+```bash
+# Install dependencies (includes Express)
+npm install
+
+# Start the web server
+npm run web
+# Then open http://localhost:3000 in your browser
+```
+
+### Web interface features:
+
+- Enter your current grade, weight, target grade, and final exam weight
+- Click "Calculate" to see the result
+- Results display with color coding:
+  - **Green**: Score needed on final
+  - **Green**: You already have enough points
+  - **Red**: Target is impossible
+
+### Example web usage:
+
+1. Open `http://localhost:3000` in your browser
+2. Enter: Current grade 85, Current weight 70, Target 90, Final weight 30
+3. Click "Calculate"
+4. See: "You need 96.7% on the final exam to achieve a 90% overall grade."
+
+## Running the project (Container Mode)
+
+```bash
+podman build -t final-exam-calculator .
+podman run --rm final-exam-calculator        # CLI mode
+# Or for web mode:
+podman run -p 8080:3000 --rm final-exam-calculator  # then open http://localhost:8080
 ```
 
 ## Settings

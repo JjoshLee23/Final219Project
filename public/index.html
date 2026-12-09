@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Exam Calculator</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 2rem; line-height: 1.6; }
+    .container { max-width: 600px; margin: 0 auto; }
+    .card { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 2rem; margin-top: 1rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+    .form-group input, .form-group select { width: 100%; padding: 0.5rem; box-sizing: border-box; }
+    .btn { display: inline-block; padding: 0.75rem 1.5rem; background: #28a745; color: white; text-decoration: none; border-radius: 4px; cursor: pointer; }
+    .btn:hover { background: #218838; }
+    .btn-secondary { background: #6c757d; }
+    .btn-secondary:hover { background: #5c636a; }
+    .results { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #eee; }
+    .result-item { padding: 0.5rem 0; border-bottom: 1px solid #eee; }
+    .error { color: #dc3545; margin-top: 1rem; }
+    .success { color: #28a745; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Final Exam Grade Calculator</h1>
+    <p>Calculate what score you need on your final exam</p>
+    
+    <form id="calcForm">
+      <div class="form-group">
+        <label for="current">Current grade (%):</label>
+        <input type="number" id="current" step="0.1" min="0" max="100" required>
+      </div>
+      <div class="form-group">
+        <label for="currentWeight">Current weight (% of total grade):</label>
+        <input type="number" id="currentWeight" step="0.1" min="0" max="100" required>
+      </div>
+      <div class="form-group">
+        <label for="target">Target final grade (%):</label>
+        <input type="number" id="target" step="0.1" min="0" max="100" required>
+      </div>
+      <div class="form-group">
+        <label for="finalWeight">Final exam weight (%):</label>
+        <input type="number" id="finalWeight" step="0.1" min="0" max="100" required>
+      </div>
+      <button type="submit" class="btn">Calculate</button>
+      <button type="reset" class="btn-secondary">Reset</button>
+    </form>
+
+    <div id="loading" style="display: none; margin-top: 1rem;">Calculating...</div>
+    
+    <div id="results" class="results"></div>
+    <div id="error" class="error"></div>
+  </div>
+
+  <script>
+    document.getElementById('calcForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const current = document.getElementById('current').value;
+      const currentWeight = document.getElementById('currentWeight').value;
+      const target = document.getElementById('target').value;
+      const finalWeight = document.getElementById('finalWeight').value;
+      
+      const loading = document.getElementById('loading');
+      const results = document.getElementById('results');
+      const error = document.getElementById('error');
+      
+      loading.style.display = 'block';
+      results.innerHTML = '';
+      error.innerHTML = '';
+      
+      try {
+        const response = await fetch('/api/calculate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ current, currentWeight, target, finalWeight })
+        });
+        
+        if (!response.ok) {
+          throw new Error('Server error');
+        }
+        
+        const data = await response.json();
+        loading.style.display = 'none';
+        
+        if (data.type === 'error') {
+          error.textContent = data.message;
+          return;
+        }
+        
+        results.innerHTML = '';
+        
+        if (data.alreadyEnough) {
+          results.innerHTML = `<div class="success">✅ ${data.message}</div>`;
+        } else if (data.impossible) {
+          results.innerHTML = `<div class="error">⚠️ ${data.message}</div>`;
+        } else {
+          results.innerHTML = `<div class="success">📝 ${data.message}</div>`;
+        }
+      } catch (err) {
+        loading.style.display = 'none';
+        error.textContent = 'Error: ' + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
