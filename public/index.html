@@ -20,7 +20,6 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --border: #334155;
-      --accent: #ffbf47;
     }
 
     * {
@@ -258,22 +257,6 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
     }
 
-    .footer {
-      margin-top: 4rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.875rem;
-    }
-
-    .footer a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    .footer a:hover {
-      text-decoration: underline;
-    }
-
     @media (max-width: 480px) {
       .container {
         padding: 1.5rem;
@@ -377,39 +360,6 @@
         </div>
       </form>
     </main>
-
-    <div id="results" class="results" role="alert" aria-live="polite">
-      <div id="resultSuccess" class="result-card success">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M22 11.08V12a10 10 0 1 1-5.94-9.1"/>
-          <path d="M22 4L12 14.01l-3-3l-1-1l1 1l1 1l3-3l3 3"/>
-        </path>
-        <span id="resultTextSuccess"></span>
-        </div>
-
-        <div id="resultWarning" class="result-card warning" style="display: none;">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M12 6v6l4 2"/>
-          </path>
-        </svg>
-        <span id="resultTextWarning"></span>
-        </div>
-
-        <div id="resultError" class="result-card error" style="display: none;">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M12 6v6l4 2"/>
-          </path>
-        </svg>
-        <span id="resultTextError"></span>
-        </div>
-      </div>
-    </main>
-
-    <footer class="footer">
-      <p>Formula: <strong>Needed = (Target - Current × CurrentWeight/100) ÷ (FinalWeight/100)</strong></p>
-    </footer>
   </div>
 
   <script>
